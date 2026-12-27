@@ -122,6 +122,9 @@ curl -s -X POST <endpoint-url>/triage -H 'content-type: application/json' \
 
 Check the ReleaseBinding, not the Component, to see whether the sample is running: a Component reports `Ready` once it is valid, even if nothing is deployed.
 
+> [!WARNING]
+> The sample's `/triage` endpoint is public and has no authentication, so anyone with the URL can use up the environment's Roar spend cap. Use a key with a small spend cap and remove the sample after testing. Add authentication before you use it for anything else.
+
 #### Promote to production
 
 `autoDeploy` only deploys to the first environment of the pipeline. To run the sample in production with its `claude-sonnet-5-5` override, promote the release that runs in development. Use the portal's **Deploy** tab to promote through each environment in the pipeline. To try production directly, set the release on its binding, which skips `staging`:

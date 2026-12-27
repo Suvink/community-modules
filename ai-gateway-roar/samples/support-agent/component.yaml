@@ -54,4 +54,4 @@ spec:
     http:
       type: HTTP
       port: 8000
-      visibility: [external]   # publishes a URL on the external ingress gateway
+      visibility: [external]   # public URL without authentication; for testing only
