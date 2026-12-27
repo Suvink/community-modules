@@ -150,10 +150,11 @@ spec:
 
 ### Listing Models
 
-The catalogue depends on your account and key. List the model IDs a key can use:
+The catalogue depends on your account and key. List the model IDs a key can use. If your account is pinned to a country, set `BASE_URL` to its [regional address](#regional-endpoints):
 
 ```bash
-curl -s https://api.roar-ai.com/v1/models -H 'Authorization: Bearer roar_live_...' | jq -r '.data[].id'
+BASE_URL=https://api.roar-ai.com/v1
+curl -s "$BASE_URL/models" -H 'Authorization: Bearer roar_live_...' | jq -r '.data[].id'
 ```
 
 ### Regional Endpoints
